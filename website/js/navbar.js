@@ -15,6 +15,7 @@
     revealTimer: null,
     introObserver: null,
     resizeObserver: null,
+    backgroundElements: [],
     cleanup: []
   };
 
@@ -44,6 +45,10 @@
 
   function isMobileViewport() {
     return window.innerWidth <= BREAKPOINT;
+  }
+
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
   function killNavbarTweens() {
@@ -97,7 +102,10 @@
     state.open = false;
     state.menu.classList.remove('active');
     state.toggle.setAttribute('aria-expanded', 'false');
+    state.toggle.setAttribute('aria-label', 'Open main navigation');
     state.menu.setAttribute('aria-hidden', 'true');
+    state.menu.inert = true;
+    setBackgroundInert(false);
     document.body.style.overflow = '';
 
     gsap.set(state.menu, {
@@ -108,6 +116,12 @@
 
     gsap.set(state.links, { opacity: 0, x: -60 });
     setClosedIconState();
+  }
+
+  function setBackgroundInert(inert) {
+    state.backgroundElements.forEach(element => {
+      element.inert = inert;
+    });
   }
 
   function syncFixedMobileControls() {
@@ -210,9 +224,19 @@
     state.open = true;
     state.menu.classList.add('active');
     state.toggle.setAttribute('aria-expanded', 'true');
+    state.toggle.setAttribute('aria-label', 'Close main navigation');
     state.menu.setAttribute('aria-hidden', 'false');
+    state.menu.inert = false;
+    setBackgroundInert(true);
 
     gsap.set(state.menu, { pointerEvents: 'auto', opacity: 1 });
+
+    if (prefersReducedMotion()) {
+      gsap.set(state.menu, { clipPath: 'inset(0 0 0 0)' });
+      gsap.set(state.links, { opacity: 1, x: 0 });
+      gsap.set([state.line1, state.line2], { backgroundColor: '#fff' });
+      return;
+    }
 
     state.iconTL = gsap.timeline()
       .to(state.line1, { y: 5, rotation: 42, backgroundColor: '#fff', duration: 0.38, ease: 'expo.out' }, 0)
@@ -231,12 +255,23 @@
     );
   }
 
-  function closeNav(instant = false) {
+  function closeNav(instant = false, restoreFocus = false) {
     killNavbarTweens();
     state.open = false;
     state.toggle.setAttribute('aria-expanded', 'false');
+    state.toggle.setAttribute('aria-label', 'Open main navigation');
     state.menu.setAttribute('aria-hidden', 'true');
+    state.menu.inert = true;
+    setBackgroundInert(false);
     document.body.style.overflow = '';
+
+    if (prefersReducedMotion()) {
+      setClosedMenuState();
+      gsap.set(state.nav, { opacity: 1 });
+      syncFixedMobileControls();
+      if (restoreFocus) state.toggle.focus({ preventScroll: true });
+      return;
+    }
 
     state.iconTL = gsap.timeline()
       .to(state.line1, { y: 0, rotation: 0, backgroundColor: '#1a1a1a', duration: instant ? 0 : 0.38 }, 0)
@@ -246,6 +281,7 @@
       setClosedMenuState();
       gsap.set(state.nav, { opacity: 1 });
       syncFixedMobileControls();
+      if (restoreFocus) state.toggle.focus({ preventScroll: true });
       return;
     }
 
@@ -259,6 +295,7 @@
     state.menuTL.to(state.links, { opacity: 0, x: -40, duration: 0.22, stagger: 0.04 });
     state.menuTL.to(state.menu, { clipPath: 'inset(0 0 100% 0)', duration: 0.55, ease: 'expo.inOut' });
     state.menuTL.to(state.nav, { opacity: 1, duration: 0.25 });
+    if (restoreFocus) state.toggle.focus({ preventScroll: true });
   }
 
   function addListener(target, type, handler, options) {
@@ -305,10 +342,17 @@
     state.links = links;
     state.line1 = line1;
     state.line2 = line2;
+    const homeContainer = nav.closest('.home .container');
+    state.backgroundElements = [
+      ...(homeContainer ? [...homeContainer.children].filter(element => !element.contains(toggle) && !element.contains(menu)) : []),
+      ...document.querySelectorAll('main > section:not(.home), body > footer')
+    ];
 
     toggle.setAttribute('aria-controls', menu.id || 'mobileMenu');
     toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open main navigation');
     menu.setAttribute('aria-hidden', 'true');
+    menu.inert = true;
 
     gsap.set(nav, { y: -80, opacity: 0 });
     gsap.set(toggle, { y: -16, autoAlpha: 0 });
@@ -317,10 +361,27 @@
 
     addListener(window, 'scroll', scrollNav, { passive: true });
     addListener(toggle, 'click', () => state.open ? closeNav() : openNav());
-    links.forEach(link => addListener(link, 'click', () => closeNav()));
+    links.forEach(link => addListener(link, 'click', () => {
+      closeNav();
+      toggle.focus({ preventScroll: true });
+    }));
     addListener(document, 'keydown', event => {
       if (event.key === 'Escape' && state.open) {
-        closeNav();
+        closeNav(false, true);
+        return;
+      }
+
+      if (event.key === 'Tab' && state.open) {
+        const first = state.toggle;
+        const last = state.links[state.links.length - 1] || state.toggle;
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     });
 

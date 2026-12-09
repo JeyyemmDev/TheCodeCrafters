@@ -10,26 +10,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-    rel="stylesheet">
+    rel="stylesheet" referrerpolicy="no-referrer">
     
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
  <link rel="stylesheet" href="../css/workshop-page.css">
 
-
-
 </head>
 <body>
-<main>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
 <!-- HERO -->
 <section class="hero">
   <div class="back-btn-wrapper" id="backBtn" style="opacity:0; transform: translateX(-30px);">
-    <button class="cta cta-back" onclick="goToweb()">
-      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="10" viewBox="0 0 46 16">
+    <button class="cta cta-back" type="button" onclick="goToweb()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="10" viewBox="0 0 46 16" aria-hidden="true">
         <path d="M8,0,6.545,1.455l5.506,5.506H-30V9.039H12.052L6.545,14.545,8,16l8-8Z" transform="translate(30)"></path>
       </svg>
-      <span class="hover-underline-animation"> Back </span>
+      <span class="hover-underline-animation">Back to activities</span>
     </button>
   </div>
   <div class="hero-grid"></div>
@@ -60,7 +59,7 @@
 </section>
 
 <!-- TIMELINE -->
-<section class="timeline-section">
+<section class="timeline-section" aria-label="Workshop timeline">
 
 
   <div class="timeline-wrapper">
@@ -98,7 +97,7 @@
                 <img
                     class="code-image"
                     src="../../assets/tcc-img/wordpress.jpg"
-                    alt="WordPress Workshop"
+                    alt="Screenshots of students taking part in a WordPress workshop."
                     loading="lazy"
                 >
 
@@ -107,9 +106,9 @@
             <!-- CARD CONTENT -->
             <div class="card-body">
 
-                <h3 class="card-title">
+                <h2 class="card-title">
                    Wordpress 
-                </h3>
+                </h2>
 
                <!-- <p class="card-desc">
                    Mr. Jerico Vilog, CCS OIC, served as the trainer for the Code Crafters Club's workshop and taught the students how to develop their own WordPress websites, covering themes (installation, activation, and customization), plugins (installation, activation, and management of popular SEO, security, and performance plugins), and site optimization and security (caching, image optimization, strong passwords, regular updates, and backups). He then divided the students into groups and tasked them with building a WordPress website. Since free themes were technically limited, he had them download the free WooCommerce theme from the Storefront website so they could explore WordPress without financial restrictions, and he also shared extra tips on membership plugins and creating custom plugins.
@@ -157,7 +156,7 @@
                 <img
                     class="code-image"
                     src="../../assets/tcc-img/workshop3.png"
-                    alt="Rapid Prototyping Workshop"
+                    alt="Students learning together in a rapid prototyping workshop."
                     loading="lazy"
                 >
 
@@ -166,9 +165,9 @@
             <!-- CARD CONTENT -->
             <div class="card-body">
 
-                <h3 class="card-title">
+                <h2 class="card-title">
                    Rapid Prototyping 
-                </h3>
+                </h2>
 
                <p class="card-desc">
                </p>
@@ -212,7 +211,7 @@
                 <img
                     class="code-image"
                     src="../../assets/tcc-img/workshop4.png"
-                    alt="ESP32 Workshop"
+                    alt="Students attending an ESP32 workshop in a classroom."
                     loading="lazy"
                 >
 
@@ -221,9 +220,9 @@
             <!-- CARD CONTENT -->
             <div class="card-body">
 
-                <h3 class="card-title">
+                <h2 class="card-title">
                    ESP32 
-                </h3>
+                </h2>
 
                <p class="card-desc">
                </p>
@@ -267,7 +266,7 @@
                 <img
                     class="code-image"
                     src="../../assets/tcc-img/workshop5.png"
-                    alt="Kotlin and AI Prompting Workshop"
+                    alt="Workshop participants gathered for a group photo."
                     loading="lazy"
                 >
 
@@ -276,9 +275,9 @@
             <!-- CARD CONTENT -->
             <div class="card-body">
 
-                <h3 class="card-title">
+                <h2 class="card-title">
                    Kotlin and AI Prompting 
-                </h3>
+                </h2>
 
                <p class="card-desc">
                </p>
@@ -315,6 +314,7 @@
 
 </section>
 </main>
+
 
 <script src="../js/workshop-page.js"></script>
 </body>

@@ -9,22 +9,25 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <link rel="stylesheet" href="../css/workshop-page.css">
+
+
 </head>
 <body>
-  <main>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" tabindex="-1">
     <section class="hero">
       <div class="back-btn-wrapper">
         <button class="cta cta-back" type="button" onclick="goToweb()">
           <svg xmlns="http://www.w3.org/2000/svg" width="30" height="10" viewBox="0 0 46 16" aria-hidden="true">
             <path d="M8,0,6.545,1.455l5.506,5.506H-30V9.039H12.052L6.545,14.545,8,16l8-8Z" transform="translate(30)"></path>
           </svg>
-          <span class="hover-underline-animation">Back</span>
+          <span class="hover-underline-animation">Back to activities</span>
         </button>
       </div>
 
@@ -62,7 +65,7 @@ Seminar sessions give Code Crafters members opportunities to learn through techn
 
 
 
-<section class="timeline-section">
+<section class="timeline-section" aria-label="Seminar timeline">
 
 
   <div class="timeline-wrapper">
@@ -101,7 +104,7 @@ Seminar sessions give Code Crafters members opportunities to learn through techn
                 <img
                     class="code-image"
                     src="../../assets/tcc-img/seminar1.png"
-                    alt="Arduino Day Philippines (In Asia Pacific College)"
+                    alt="Students posing by an Asia Pacific College sign at Arduino Day Philippines."
                     loading="lazy"
                 >
 
@@ -110,9 +113,9 @@ Seminar sessions give Code Crafters members opportunities to learn through techn
             <!-- CARD CONTENT -->
             <div class="card-body">
 
-                <h3 class="card-title">
+                <h2 class="card-title">
                   Arduino Day Philippines 
-                </h3>
+                </h2>
 
                <p class="card-desc">
                   
@@ -156,6 +159,7 @@ Seminar sessions give Code Crafters members opportunities to learn through techn
 
 
   </main>
+
 
   <script src="../js/workshop-page.js"></script>
 </body>

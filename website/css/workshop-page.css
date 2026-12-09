@@ -1,3 +1,5 @@
+@import url("back-button.css");
+
 /*========================= Fonts shits =========================  */
 /* Regular */
 @font-face {
@@ -91,16 +93,78 @@ p, h1, h2, h3, h4, h5, h6 {
   overflow-wrap: break-word;
 }
 
+.skip-link {
+  position: fixed;
+  top: -5rem;
+  left: 1rem;
+  z-index: 1000002;
+  padding: 0.75rem 1rem;
+  color: var(--graphite-black);
+  background: var(--white);
+  border: 2px solid var(--graphite-black);
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus { top: 1rem; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+:where(a, button, [role="button"], [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--white) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 5px var(--graphite-black) !important;
+}
+
 
 /*========================= Variables shits =========================*/
 :root{
     /* color pallette */
-    --royal-blue:  #1F4FB2;
+    --royal-blue:  #1E4EB0;
     --graphite-black: #1A1A1A;
     --silver-gray: #C8C8C8;
     --electric-cyan: #2CE6FF;
     --white: #F7F7F7;
 
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero-prompt,
+  .hero-scroll-hint,
+  .block-content,
+  .event-card {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  .block-revealer { display: none !important; }
+
+  body :where([style*="opacity"], [style*="visibility"], [style*="transform"]) {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
 }
 
 
@@ -375,7 +439,7 @@ p, h1, h2, h3, h4, h5, h6 {
     --accent: var(--royal-blue);
     --accent2: var(--electric-cyan);
     --text: var(--graphite-black);
- --muted: #555;
+ --muted: #505050;
 
 
     /* syntax highlight roles */
@@ -1166,90 +1230,6 @@ p, h1, h2, h3, h4, h5, h6 {
     transform: scaleX(0);
     transform-origin: left center;
     will-change: transform;
-}
-
-/* ── BACK BUTTON ── */
-.back-btn-wrapper {
-       font-family: 'Modius';
-    position: absolute;
-    top: 20px;
-    left: 100px;
-    z-index: 10;
-}
-
-.back-btn-wrapper .cta {
-    display: flex;
-    align-items: center;
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-}
-
-.cta {
-    border: none;
-    background: none;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    font-family: inherit;
-}
-
-.cta span {
-    padding-bottom: 1px;
-    letter-spacing: 4px;
-    font-size: 14px;
-    text-transform: uppercase;
-    color: var(--graphite-black);
-}
-
-.hover-underline-animation {
-    position: relative;
-    color: var(--graphite-black);
-    padding-bottom: 20px;
-}
-
-.hover-underline-animation:after {
-    content: "";
-    position: absolute;
-    width: 100%;
-    transform: scaleX(0);
-    height: 2px;
-    bottom: 0;
-    left: 0;
-    background-color: var(--graphite-black);
-    transform-origin: bottom right;
-    transition: transform 0.25s ease-out;
-}
-
-.cta:hover .hover-underline-animation:after {
-    transform: scaleX(1);
-    transform-origin: bottom left;
-}
-
-.cta-back svg {
-    transform: scaleX(-1) translateX(8px);
-    transition: all 0.3s ease;
-    margin-right: 15px;
-}
-
-.cta-back svg path {
-    fill: var(--graphite-black);
-}
-
-.cta-back:hover svg {
-    transform: scaleX(-1) translateX(0);
-}
-
-.cta-back:active svg {
-    transform: scaleX(-1) scale(0.9);
-}
-
-@media (max-width: 768px) {
-    .back-btn-wrapper {
-        left: 20px;
-        top: 16px;
-    }
 }
 
 /* ── CARD IMAGE ── */

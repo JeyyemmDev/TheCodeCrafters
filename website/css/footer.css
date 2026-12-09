@@ -222,3 +222,32 @@ footer > * { position: relative; z-index: 1; }
 
   .footer-about-text { max-width: 100%; }
 }
+
+/* The original footer rises over the preceding page panel. Keep page content
+   clear of that edge when the same footer is used on standalone pages. */
+body > main {
+  padding-bottom: 120px;
+}
+
+body > main.committee-page {
+  padding-bottom: 120px;
+}
+
+body > main.legal-shell,
+body > .legal-shell {
+  padding-bottom: calc(4rem + 120px);
+}
+
+@media (max-width: 900px) {
+  body > main { padding-bottom: 96px; }
+  body > main.committee-page { padding-bottom: 96px; }
+  body > main.legal-shell,
+  body > .legal-shell { padding-bottom: calc(4rem + 96px); }
+}
+
+@media (max-width: 600px) {
+  body > main { padding-bottom: 72px; }
+  body > main.committee-page { padding-bottom: 72px; }
+  body > main.legal-shell,
+  body > .legal-shell { padding-bottom: calc(4rem + 72px); }
+}

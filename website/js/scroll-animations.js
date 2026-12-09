@@ -38,7 +38,8 @@
     const INIT_DELAY = 4000; // ms — matches master TL duration
 
     const hasHome = !!document.querySelector('.home');
-    const resolvedInitDelay = hasHome && !window.__skipHomeIntro ? INIT_DELAY : 0;
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const resolvedInitDelay = hasHome && !window.__skipHomeIntro && !reduceMotion ? INIT_DELAY : 0;
 
     function runSetup() {
       if (setupTimer) {
@@ -996,6 +997,8 @@
     const navCol = qs('.footer-col-nav', footer);
     const navLinks = qsa('.footer-nav-link', footer);
     const copy = qs('.footer-copy', footer);
+
+    if (!brand || !grid || !bottom) return;
 
     const liftTrigger = contactSection || footer;
 

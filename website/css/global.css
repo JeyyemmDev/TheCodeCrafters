@@ -91,16 +91,100 @@ p, h1, h2, h3, h4, h5, h6 {
   overflow-wrap: break-word;
 }
 
+.skip-link {
+  position: fixed;
+  top: -5rem;
+  left: 1rem;
+  z-index: 1000002;
+  padding: 0.75rem 1rem;
+  color: var(--graphite-black);
+  background: var(--white);
+  border: 2px solid var(--graphite-black);
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+:where(a, button, [role="button"], [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--white) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 5px var(--graphite-black) !important;
+}
+
 
 /*========================= Variables shits =========================*/
 :root{
     /* color pallette */
-    --royal-blue:  #1F4FB2;
+    --royal-blue:  #1E4EB0;
     --graphite-black: #1A1A1A;
     --silver-gray: #C8C8C8;
     --electric-cyan: #2CE6FF;
     --white: #F7F7F7;
 
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  * ,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .intro-screen {
+    display: none !important;
+  }
+
+  .nav,
+  .badge,
+  .hero-headline-wrapper,
+  .hero-sub-wrapper,
+  .slider-entrance {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  .hero-prompt,
+  .hero-scroll-hint,
+  .block-content,
+  .event-card {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  .block-revealer {
+    display: none !important;
+  }
+
+  .slider.is-spinning {
+    animation: none !important;
+  }
+
+  body :where([style*="opacity"], [style*="visibility"], [style*="transform"]) {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
 }
 
 
@@ -305,7 +389,7 @@ p, h1, h2, h3, h4, h5, h6 {
   height: auto;
   object-fit: contain;
 }
-.logo-wrap h1 {
+.logo-wrap .logo-title {
   font-family: 'Modius';
   font-size: clamp(1rem, 4.8vw, 1.5rem);
   font-weight: 700;
@@ -357,7 +441,7 @@ p, h1, h2, h3, h4, h5, h6 {
     width: clamp(64px, 14vh, 108px);
   }
 
-  .logo-wrap h1 {
+  .logo-wrap .logo-title {
     font-size: clamp(0.96rem, 3.5vh, 1.3rem);
   }
 

@@ -1,13 +1,41 @@
 (function () {
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  window.imgFail = function (wrapId) {
+    const wrap = document.getElementById(wrapId);
+    if (wrap) wrap.classList.add('img-failed');
+  };
+
   window.goToweb = function () {
-    sessionStorage.setItem('skipHomeIntro', '1');
+    try {
+      sessionStorage.setItem('skipHomeIntro', '1');
+    } catch (error) {
+      // Navigation should still work when session storage is unavailable.
+    }
     window.location.href = '../../index.html#activities';
   };
 
   if (!window.gsap) {
-    document.querySelectorAll('.hero-prompt, .block-content, .hero-scroll-hint').forEach((el) => {
+    document.querySelectorAll('.back-btn-wrapper, .hero-prompt, .hero-title, .hero-sub, .block-content, .hero-scroll-hint, .event-card').forEach((el) => {
       el.style.opacity = '1';
+      el.style.visibility = 'visible';
+      el.style.transform = 'none';
     });
+    document.querySelectorAll('.block-revealer').forEach((el) => { el.style.display = 'none'; });
+    const typedEl = document.getElementById('typedText') || document.querySelector('[data-typed-text]');
+    if (typedEl) typedEl.textContent = typedEl.dataset.typedText || 'show workshops --logs';
+    return;
+  }
+
+  if (reduceMotion) {
+    document.querySelectorAll('.back-btn-wrapper, .hero-prompt, .hero-title, .hero-sub, .hero-scroll-hint, .block-content, .event-card').forEach((el) => {
+      el.style.opacity = '1';
+      el.style.visibility = 'visible';
+      el.style.transform = 'none';
+    });
+    document.querySelectorAll('.block-revealer').forEach((el) => { el.style.display = 'none'; });
+    const typedEl = document.getElementById('typedText') || document.querySelector('[data-typed-text]');
+    if (typedEl) typedEl.textContent = typedEl.dataset.typedText || 'show workshops --logs';
     return;
   }
 
@@ -238,11 +266,6 @@
 
     tick();
   }
-
-  window.imgFail = function (wrapId) {
-    const wrap = document.getElementById(wrapId);
-    if (wrap) wrap.classList.add('img-failed');
-  };
 
   let resizeTimer;
   window.addEventListener('resize', () => {

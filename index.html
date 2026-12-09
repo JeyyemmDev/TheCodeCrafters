@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-    rel="stylesheet">
+    rel="stylesheet" referrerpolicy="no-referrer">
 
   <!-- css shits -->
   <link rel="stylesheet" href="website/css/global.css">
@@ -31,8 +31,10 @@
 
 <body>
 
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <!-- intro / entrance animation shits -->
-  <div class="intro-screen">
+  <div class="intro-screen" aria-hidden="true">
 
     <!-- Pillars -->
     <div class="pillars">
@@ -44,15 +46,15 @@
 
     <!-- Logo -->
     <div class="logo-wrap">
-      <img src="assets/tcc-logo/tcc-logo-dark.webp" alt="Logo" class="logo-img">
-      <h1>The Code Crafters</h1>
+      <img src="assets/tcc-logo/tcc-logo-dark.webp" alt="" class="logo-img">
+      <div class="logo-title">The Code Crafters</div>
       <p>Elite Dev Guild</p>
     </div>
 
   </div>
 
   <!-- Webpages -->
-  <main>
+  <main id="main-content" tabindex="-1">
 
 
    
@@ -61,10 +63,10 @@
       <div class="container home-con">
 
         <!-- navbar in dektop and mobile view  -->
-        <nav class="nav" role="navigation" aria-label="Main navigation">
+        <nav class="nav" aria-label="Main navigation">
 
           <a href="#" class="nav-logo" aria-label="Home">
-            <img src="assets/tcc-logo/tcc-logo.webp" alt="Logo" class="nav-logo-img" />
+            <img src="assets/tcc-logo/tcc-logo.webp" alt="" class="nav-logo-img" />
           </a>
 
           <ul class="nav-links nav-links-left">
@@ -78,11 +80,11 @@
           </ul>
 
         </nav>
-        <button class="nav-toggle" aria-label="Toggle menu">
+        <button class="nav-toggle" type="button" aria-label="Open main navigation" aria-controls="mobileMenu" aria-expanded="false">
           <span class="nav-line" id="line1"></span>
           <span class="nav-line" id="line2"></span>
         </button>
-        <nav class="mobile-menu" id="mobileMenu">
+        <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true" inert>
           <div class="mobile-menu-inner">
             <ul class="mobile-links">
               <li><a href="#" class="mobile-link">Home</a></li>
@@ -123,43 +125,43 @@
           <div class="slider" style="--quantity: 10;">
 
             <div class="item" style="--position: 1;">
-              <img src="assets/tcc-img/ae94d9a5-9fc3-45ef-b634-83404f319ea5.webp" alt="">
+              <img src="assets/tcc-img/ae94d9a5-9fc3-45ef-b634-83404f319ea5.webp" alt="Students collaborating during an ESP32 workshop.">
             </div>
 
             <div class="item" style="--position: 2;">
-              <img src="assets/tcc-img/e0553f1d-7614-4249-a11a-c7cd590e169f.webp" alt="">
+              <img src="assets/tcc-img/e0553f1d-7614-4249-a11a-c7cd590e169f.webp" alt="Students examining a laptop during an ESP32 workshop.">
             </div>
 
             <div class="item" style="--position: 3;">
-              <img src="assets/tcc-img/90ca92dc-9c57-4d02-8876-6f5773a949fd.webp" alt="">
+              <img src="assets/tcc-img/90ca92dc-9c57-4d02-8876-6f5773a949fd.webp" alt="Students attending a Kotlin workshop.">
             </div>
 
             <div class="item" style="--position: 4;">
-              <img src="assets/tcc-img/1c2acb3f-bab7-4b62-8b8d-05c332eea70e.webp" alt="">
+              <img src="assets/tcc-img/1c2acb3f-bab7-4b62-8b8d-05c332eea70e.webp" alt="Students taking part in an ESP32 workshop.">
             </div>
 
             <div class="item" style="--position: 5;">
-              <img src="assets/tcc-img/0d94cd5f-536c-49f9-8cd8-7acf6685ad67.webp" alt="">
+              <img src="assets/tcc-img/0d94cd5f-536c-49f9-8cd8-7acf6685ad67.webp" alt="Students testing an electronics project during an ESP32 workshop.">
             </div>
 
             <div class="item" style="--position: 6;">
-              <img src="assets/tcc-img/0851881b-b95b-4c8e-bad7-02eb6432daf3.webp" alt="">
+              <img src="assets/tcc-img/0851881b-b95b-4c8e-bad7-02eb6432daf3.webp" alt="Students programming a device during an ESP32 workshop.">
             </div>
 
             <div class="item" style="--position: 7;">
-              <img src="assets/tcc-img/07fb7dd8-e640-45f9-a306-0ded77c44da6.webp" alt="">
+              <img src="assets/tcc-img/07fb7dd8-e640-45f9-a306-0ded77c44da6.webp" alt="A presenter speaking to students at an ESP32 workshop.">
             </div>
 
             <div class="item" style="--position: 8;">
-              <img src="assets/tcc-img/0cb6965a-6d3f-43a2-b059-805da274b6b4.webp" alt="">
+              <img src="assets/tcc-img/0cb6965a-6d3f-43a2-b059-805da274b6b4.webp" alt="Code Crafters members at an Arduino Day Philippines event.">
             </div>
 
             <div class="item" style="--position: 9;">
-              <img src="assets/tcc-img/7e178f41-6e26-47b6-a5a0-60d19ae79e3b.webp" alt="">
+              <img src="assets/tcc-img/7e178f41-6e26-47b6-a5a0-60d19ae79e3b.webp" alt="Code Crafters members visiting Asia Pacific College.">
             </div>
 
             <div class="item" style="--position: 10;">
-              <img src="assets/tcc-img/5b40b62a-a2a0-4aa0-a4a3-b79ff2dd6990.webp" alt="">
+              <img src="assets/tcc-img/5b40b62a-a2a0-4aa0-a4a3-b79ff2dd6990.webp" alt="Students working together at a Kotlin workshop.">
             </div>
 
           </div>
@@ -171,21 +173,21 @@
 
 
     <!-- About page -->
-    <section id="about" class="panel about">
+    <section id="about" class="panel about" aria-labelledby="about-heading">
 
       <div class="container about-grid ">
 
         <!-- Title -->
         <div class="box box-top">
-          <h1 class="title-box">About us
+          <h2 class="title-box" id="about-heading">About us
 
-          </h1>
+          </h2>
           <div class="box-top-line"></div>
         </div>
 
         <!-- Description -->
         <div class="box box-desc">
-          <h6 class="desc">
+          <p class="desc">
             <span class="desc-line"><span class="desc-copy desc-one">CodeCrafters Elite Dev Guild</span></span>
             <span class="desc-line"><span class="desc-copy">is a student-led</span></span>
             <span class="desc-line"><span class="desc-copy">organization under</span></span>
@@ -197,12 +199,12 @@
             <span class="desc-line"><span class="desc-two desc-copy">ethics, and teamwork <span class="desc-black">through</span></span></span>
             <span class="desc-line"><span class="desc-copy">workshops, projects, and</span></span>
             <span class="desc-line"><span class="desc-copy">competitions.</span></span>
-          </h6>
+          </p>
         </div>
 
         <!-- Left Image -->
         <div class="box box-left">
-          <img src="assets/tcc-img/laptop1.webp" alt="Laptop" loading="lazy">
+          <img src="assets/tcc-img/laptop1.webp" alt="A laptop displaying a photo from a student activity." loading="lazy">
         </div>
 
         <!-- Right side -->
@@ -242,7 +244,7 @@
 
 
     <!-- Officer or Team Page -->
-    <section id="officers" class="panel officer">
+    <section id="officers" class="panel officer" aria-labelledby="officers-heading">
       <div class="container ">
         <div class="officer-grid">
 
@@ -250,9 +252,9 @@
           <!-- Hero row: headline + side card -->
           <div class="hero-row">
             <div class="hero-left">
-              <h1 class="headline">Meet
+              <h2 class="headline" id="officers-heading">Meet
                 <br>the Guild Leaders
-              </h1>
+              </h2>
               <div class="intro-right" style="margin-top:16px;">
                 <p>A team of developers and organizers who build, manage, and guide the Code Crafters community. Through
                   coding sessions, projects, and mentorship, they ensure that every member has the opportunity to learn,
@@ -263,7 +265,7 @@
 
             <!-- President card -->
             <div class="hero-card">
-              <img class="card-img" src="assets/tcc-img-members/claudee.webp" alt="President" loading="lazy" />
+              <img class="card-img" src="assets/tcc-img-members/claudee.webp" alt="" loading="lazy" />
               <div class="card-body">
                 <div class="name">Claudee </div>
                 <div class="role">Guild Master (Chairman)
@@ -310,7 +312,7 @@
 
             <!-- Vice President -->
             <div class="card">
-              <img class="card-img" src="assets/tcc-img-members/canillo.webp" alt="vice president" loading="lazy" />
+              <img class="card-img" src="assets/tcc-img-members/canillo.webp" alt="" loading="lazy" />
               <div class="card-body">
                 <div class="name">Adrianne</div>
                 <div class="role">Deputy Master 
@@ -349,7 +351,7 @@
 
             <!--Secretary-->
             <div class="card">
-              <img class="card-img" src="assets/tcc-img-members/angela.webp" alt="Secretary" loading="lazy" />
+              <img class="card-img" src="assets/tcc-img-members/angela.webp" alt="" loading="lazy" />
               <div class="card-body">
                 <div class="name">Angela</div>
                 <div class="role">Keeper of Documents (Secretary)</div>
@@ -377,7 +379,7 @@
 
             <!--Keeper of Resources -->
             <div class="card">
-              <img class="card-img" src="assets/tcc-img-members/aliyah.webp" alt="aliyah" loading="lazy" />
+              <img class="card-img" src="assets/tcc-img-members/aliyah.webp" alt="" loading="lazy" />
               <div class="card-body">
                 <div class="name">Aaliyah Isabella </div>
                 <div class="role">Keeper of Resources (Treasurer)
@@ -410,7 +412,7 @@
 
             <!-- Technical Director --> 
             <div class="card">
-              <img class="card-img" src="assets/tcc-img-members/30.png" alt="Technical Director" loading="lazy" />
+              <img class="card-img" src="assets/tcc-img-members/30.png" alt="" loading="lazy" />
               <div class="card-body">
                 <div class="name">Patrick Joseph</div>
                 <div class="role">Technical Director
@@ -447,7 +449,7 @@
 
             <!-- Project and Innovation Director -->
             <div class="card">
-              <img class="card-img" src="assets/tcc-img-members/conscal.webp" alt="Project and Innovation Director" loading="lazy" />
+              <img class="card-img" src="assets/tcc-img-members/conscal.webp" alt="" loading="lazy" />
               <div class="card-body">
                 <div class="name">Kim Ryan</div>
                 <div class="role">Project and Innovation Director
@@ -484,7 +486,7 @@
 
             <!-- Membership and Communication Director-->
             <div class="card">
-              <img class="card-img" src="assets/tcc-img-members/lloyd.webp" alt=" Membership and Communication Director" loading="lazy" />
+              <img class="card-img" src="assets/tcc-img-members/lloyd.webp" alt="" loading="lazy" />
               <div class="card-body">
                 <div class="name">John Lloyd Michael </div>
                 <div class="role">Membership and Communication Director</div>
@@ -518,7 +520,7 @@
 
             <!-- Documentation and Research Officer -->
             <div class="card">
-              <img class="card-img" src="assets/tcc-img-members/tandayu.webp" alt="Documentation and Research Officer" loading="lazy" />
+              <img class="card-img" src="assets/tcc-img-members/tandayu.webp" alt="" loading="lazy" />
               <div class="card-body">
                 <div class="name">Angelyn</div>
                 <div class="role">Documentation and Research Officer</div>
@@ -543,7 +545,7 @@
 
             <!-- Competitions and External Affairs Officer -->
             <div class="card">
-              <img class="card-img" src="assets/tcc-img-members/jm.png" alt=" Competitions and External Affairs Officer" loading="lazy" />
+              <img class="card-img" src="assets/tcc-img-members/jm.png" alt="" loading="lazy" />
               <div class="card-body">
                 <div class="name">John Mark</div>
                 <div class="role">Competitions and External Affairs Officer</div>
@@ -606,13 +608,13 @@
 
 
     <!-- Activity Page -->
-    <section id="activities" class="panel act">
+    <section id="activities" class="panel act" aria-labelledby="activities-heading">
       <div class="container act-grid">
         <div class="wrapper">
 
           <!-- ── Header ── -->
           <div class="header">
-            <h1 class="header-title">What We Do</h1>
+          <h2 class="header-title" id="activities-heading">What We Do</h2>
             <p class="header-desc"> At Code Crafters, we believe that learning goes beyond the classroom. Our activities
               are designed to give members real experiences in coding, collaboration, and problem-solving. Through
               hands-on workshops, participation in tech events, and insightful seminars, we provide opportunities for
@@ -630,10 +632,10 @@
                   <path d="M3 13L13 3M13 3H6M13 3V10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </a>
-              <h2 class="card-title">Workshops</h2>
+              <h3 class="card-title">Workshops</h3>
               <p class="card-desc"> Hands-on coding sessions to build real skills.</p>
               <div class="card-illustration">
-                <img src="assets/tcc-img/workshop.webp" alt="Beginner design workspace" loading="lazy" />
+                <img src="assets/tcc-img/workshop.webp" alt="Students gathered after a workshop." loading="lazy" />
               </div>
             </div>
 
@@ -645,10 +647,10 @@
                   <path d="M3 13L13 3M13 3H6M13 3V10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </a>
-              <h2 class="card-title">Event<br>Participations</h2>
+              <h3 class="card-title">Event<br>Participations</h3>
               <p class="card-desc">Join competitions and apply your skills in real events.</p>
               <div class="card-illustration">
-                <img src="assets/tcc-img/events.webp" alt="Expert design studio" loading="lazy" />
+                <img src="assets/tcc-img/events.webp" alt="Students at a technology event." loading="lazy" />
               </div>
             </div>
 
@@ -660,10 +662,10 @@
                   <path d="M3 13L13 3M13 3H6M13 3V10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </a>
-              <h2 class="card-title">Seminars</h2>
+              <h3 class="card-title">Seminars</h3>
               <p class="card-desc"> Learn insights from tech talks and discussions.</p>
               <div class="card-illustration">
-                <img src="assets/tcc-img/seminar.webp" alt="Employee learning space" loading="lazy" />
+                <img src="assets/tcc-img/seminar.webp" alt="Attendees at Arduino Day Philippines." loading="lazy" />
               </div>
             </div>
 
@@ -677,8 +679,10 @@
     </section>
 
     <!-- contact Page -->
-    <section id="contact" class="panel contact">
+    <section id="contact" class="panel contact" aria-labelledby="contact-heading">
       <div class="container">
+
+        <h2 class="visually-hidden" id="contact-heading">Contact The Code Crafters</h2>
 
            <div class="contact-hero">
  
@@ -708,7 +712,7 @@
                 Reach out, stay updated,<br>
                 and become part of<br>
                 the Code Crafters community<br>
-                through our official platforms.
+                through our social channels.
               </p>
             </div>
           </div>
@@ -717,7 +721,7 @@
           <div class="contact-info-panel">
  
             <!-- Code / terminal icon -->
-            <svg class="contact-brand-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg class="contact-brand-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <rect x="14" y="22" width="52" height="36" rx="3" stroke="#1a1a1a" stroke-width="1" fill="none"/>
               <line x1="14" y1="31" x2="66" y2="31" stroke="#1a1a1a" stroke-width="0.8"/>
               <circle cx="21" cy="26.5" r="1.5" fill="#1a1a1a"/>
@@ -732,7 +736,7 @@
               <span class="contact-info-label">Facebook Page</span>
               <div class="contact-info-lines">
                 The Code Crafters<br>
-                <a href="https://www.facebook.com/codecrafters.icct" target="_blank" rel="noopener">facebook.com/codecrafters.icct</a>
+                <a href="https://www.facebook.com/codecrafters.icct" target="_blank" rel="noopener noreferrer">facebook.com/codecrafters.icct</a>
               </div>
             </div>
  
@@ -742,7 +746,7 @@
               <span class="contact-info-label">Discord Server</span>
               <div class="contact-info-lines">
                 The Code Crafters Guild<br>
-                <a href="https://discord.gg/Hatv5sx9pj" target="_blank" rel="noopener">Join our Discord Server</a>
+                <a href="https://discord.gg/Hatv5sx9pj" target="_blank" rel="noopener noreferrer">Join our Discord Server</a>
               </div>
             </div>
  
@@ -753,9 +757,11 @@
     </section>
 
 
+    </main>
+
     <footer>
     <div class="footer-brand">
-      <img class="footer-brand-logo" src="assets/tcc-logo/tcc-logo-dark.webp" alt="The Code Crafters Logo" loading="lazy" />
+      <img class="footer-brand-logo" src="assets/tcc-logo/tcc-logo-dark.webp" alt="" loading="lazy" />
       <h2 class="footer-brand-name">The <span>Code Crafters</span></h2>
       <p class="footer-brand-sub">Elite Dev Guild</p>
     </div>
@@ -776,7 +782,7 @@
         <div class="footer-divider-line"></div>
       </div>
  
-      <div class="footer-col-nav">
+      <nav class="footer-col-nav" aria-label="Footer navigation">
         <p class="footer-col-label">Quick Links</p>
         <ul class="footer-nav-list">
           <li><a href="#"          class="footer-nav-link">Home</a></li>
@@ -784,24 +790,25 @@
           <li><a href="#officers"  class="footer-nav-link">Guild Leaders</a></li>
           <li><a href="#activities" class="footer-nav-link">Activities</a></li>
           <li><a href="#contact"   class="footer-nav-link">Connect</a></li>
+          <li><a href="website/pages/privacy.html" class="footer-nav-link">Privacy notice (draft)</a></li>
+          <li><a href="website/pages/terms.html" class="footer-nav-link">Terms of use (draft)</a></li>
         </ul>
-      </div>
+      </nav>
  
     </div>
  
     <div class="footer-bottom">
     <p class="footer-copy">
   © 2026 Code Crafters •  Built by Guild Members:
-  <a href="https://www.facebook.com/johnmark.cabasasag" target="_blank" class="footer-credit-link">John Mark Barlongo</a>, 
-  <a href="https://www.facebook.com/adrian.joseph.58173" target="_blank" class="footer-credit-link">Adrianne Canillo</a>
+  <a href="https://www.facebook.com/johnmark.cabasasag" target="_blank" rel="noopener noreferrer" class="footer-credit-link">John Mark Barlongo</a>,
+  <a href="https://www.facebook.com/adrian.joseph.58173" target="_blank" rel="noopener noreferrer" class="footer-credit-link">Adrianne Canillo</a>
 </p>
     </div>
   </footer>
-  </main>
 
   <!-- GSAP -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <script src="website/js/global.js"></script>
   <script src="website/js/navbar.js"></script>

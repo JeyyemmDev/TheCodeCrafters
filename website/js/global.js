@@ -3,6 +3,8 @@
 // ─────────────────────────────────────────────────────────────────
 
 /* ── Scroll restoration ──────────────────────────────────────── (need to fix this shits)*/ 
+window.__prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 (function () {
   var navEntries = window.performance && performance.getEntriesByType
     ? performance.getEntriesByType("navigation")
@@ -45,7 +47,23 @@
 
 
 /* ── Master intro + homepage entrance ───────────────────────── */
-window.__skipHomeIntro = sessionStorage.getItem("skipHomeIntro") === "1";
+function readSkipHomeIntroFlag() {
+  try {
+    return sessionStorage.getItem("skipHomeIntro") === "1";
+  } catch (error) {
+    return false;
+  }
+}
+
+function clearSkipHomeIntroFlag() {
+  try {
+    sessionStorage.removeItem("skipHomeIntro");
+  } catch (error) {
+    // Session storage can be unavailable in restricted browser contexts.
+  }
+}
+
+window.__skipHomeIntro = readSkipHomeIntroFlag();
 window.__homeScrollAnimationsReady = false;
 let skippedHomeTargetApplied = false;
 let skippedHomeLoadHandled = false;
@@ -86,7 +104,7 @@ function applySkippedHomeTarget() {
 
   skippedHomeTargetApplied = true;
   scrollToSkippedHomeTarget();
-  sessionStorage.removeItem("skipHomeIntro");
+  clearSkipHomeIntroFlag();
 
   if (skippedHomeLoadHandled) {
     window.__skipHomeIntro = false;
@@ -203,6 +221,15 @@ window.addEventListener("load", () => {
       });
     });
 
+    return;
+  }
+
+  if (window.__prefersReducedMotion) {
+    const intro = document.querySelector('.intro-screen');
+    if (intro) intro.style.display = 'none';
+    document.body.style.overflow = '';
+    window.__homeScrollAnimationsReady = true;
+    window.dispatchEvent(new CustomEvent('home:scroll-animations-ready'));
     return;
   }
 
@@ -389,8 +416,13 @@ function handleCard(name) {
   /* Build overlay once */
   const overlay = document.createElement('div');
   overlay.className = 'lightbox-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', 'Image preview');
+  overlay.setAttribute('aria-hidden', 'true');
+  overlay.inert = true;
   overlay.innerHTML = `
-    <button class="lightbox-close" aria-label="Close preview">
+    <button class="lightbox-close" type="button" aria-label="Close image preview">
       <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <line x1="4" y1="4" x2="20" y2="20"/>
         <line x1="20" y1="4" x2="4" y2="20"/>
@@ -402,19 +434,32 @@ function handleCard(name) {
 
   const img   = overlay.querySelector('.lightbox-img');
   const close = overlay.querySelector('.lightbox-close');
+  let activeTrigger = null;
+  let imageClearTimer = null;
+  const pageContent = [...document.body.children].filter(element => element !== overlay);
 
-  function openLightbox(src, alt) {
+  function openLightbox(src, alt, trigger) {
+    clearTimeout(imageClearTimer);
+    activeTrigger = trigger || document.activeElement;
     img.src = src;
-    img.alt = alt || 'Preview';
+    img.alt = alt || 'Image preview';
+    overlay.inert = false;
+    overlay.setAttribute('aria-hidden', 'false');
+    pageContent.forEach(element => { element.inert = true; });
     overlay.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    close.focus();
   }
 
   function closeLightbox() {
     overlay.classList.remove('is-open');
+    overlay.inert = true;
+    overlay.setAttribute('aria-hidden', 'true');
+    pageContent.forEach(element => { element.inert = false; });
     document.body.style.overflow = '';
-    /* Clear src after transition so it doesn't flash on reopen */
-    setTimeout(() => { img.src = ''; }, 350);
+    if (activeTrigger && activeTrigger.isConnected) activeTrigger.focus({ preventScroll: true });
+    activeTrigger = null;
+    imageClearTimer = setTimeout(() => { img.src = ''; }, 350);
   }
 
   /* Close on button or overlay background click */
@@ -424,18 +469,41 @@ function handleCard(name) {
   });
 
   /* Close on Escape key */
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
-      closeLightbox();
+  document.addEventListener('keydown', (event) => {
+    const trigger = event.target.closest && event.target.closest('.card-illustration img');
+    if (trigger && !overlay.classList.contains('is-open') && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      openLightbox(trigger.src, trigger.alt, trigger);
+      return;
     }
+
+    if (!overlay.classList.contains('is-open')) return;
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeLightbox();
+      return;
+    }
+
+    if (event.key === 'Tab') {
+      event.preventDefault();
+      close.focus();
+    }
+
   });
 
   /* Delegate clicks on all .card-illustration img elements */
+  document.querySelectorAll('.card-illustration img').forEach(trigger => {
+    trigger.setAttribute('role', 'button');
+    trigger.setAttribute('tabindex', '0');
+    trigger.setAttribute('aria-label', `Open a larger image: ${trigger.alt || 'Image preview'}`);
+  });
+
   document.addEventListener('click', (e) => {
     const target = e.target.closest('.card-illustration img');
     if (!target) return;
     e.stopPropagation(); /* don't fire handleCard on the parent .folder */
-    openLightbox(target.src, target.alt);
+    openLightbox(target.src, target.alt, target);
   });
 
 })();
