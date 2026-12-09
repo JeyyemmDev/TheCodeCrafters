@@ -1028,7 +1028,7 @@
         scrollTrigger: {
           trigger: liftTrigger,
           start: contactSection ? 'bottom bottom' : 'top bottom',
-          end: contactSection ? 'bottom 55%' : 'top 55%',
+          end: contactSection ? 'bottom 55%' : () => Math.max(0, footer.offsetTop + footer.offsetHeight - window.innerHeight - 1),
           scrub: 0.35
         }
       });
@@ -1073,7 +1073,7 @@
       scrollTrigger: {
         trigger: liftTrigger,
         start: contactSection ? 'bottom bottom' : 'top bottom',
-        end: contactSection ? 'bottom 35%' : 'top 35%',
+        end: contactSection ? 'bottom 35%' : () => Math.max(0, footer.offsetTop + footer.offsetHeight - window.innerHeight - 1),
         scrub: 0.65
       }
     });
